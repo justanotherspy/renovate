@@ -34,6 +34,7 @@ that repository's own `renovate.json`, next to the file they describe.
 | Digest and pin updates grouped and automerged | One `all digest updates` PR a week for SHA-pinned actions and image digests. |
 | Weekly schedule, Monday 00:00 to 06:00 (Africa/Johannesburg) | Routine updates arrive once a week instead of whenever upstream releases. Security fixes ignore the schedule. |
 | `prHourlyLimit: 3`, `prConcurrentLimit: 6` | Caps a repo's Renovate PRs at six open at once. |
+| `updateNotScheduled: false`, `rebaseWhen: "conflicted"` | An open Renovate branch is not rebased every time `main` moves (each rebase re-ran CI: 105 runs in clawd-evo-pi in December), only when it conflicts, and only inside the weekly window. |
 | GitHub Actions majors grouped | One `GitHub Actions major updates` PR per repo, still never automerged. |
 | Lock file maintenance automerged, before 5am Monday (UTC) | Transitive dependencies stay fresh without a PR to click. |
 | Majors never automerged | Breaking changes wait for a human. |

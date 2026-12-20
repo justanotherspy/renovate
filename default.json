@@ -21,6 +21,8 @@
   ],
   "prHourlyLimit": 3,
   "prConcurrentLimit": 6,
+  "updateNotScheduled": false,
+  "rebaseWhen": "conflicted",
   "osvVulnerabilityAlerts": true,
   "dependencyDashboard": {
     "osvVulnerabilitySummary": "unresolved"
