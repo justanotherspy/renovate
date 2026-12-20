@@ -15,11 +15,23 @@
   "labels": [
     "dependencies"
   ],
+  "timezone": "Africa/Johannesburg",
+  "schedule": [
+    "* 0-5 * * 1"
+  ],
+  "prHourlyLimit": 3,
+  "prConcurrentLimit": 6,
   "osvVulnerabilityAlerts": true,
-  "dependencyDashboardOSVVulnerabilitySummary": "unresolved",
+  "dependencyDashboard": {
+    "osvVulnerabilitySummary": "unresolved"
+  },
   "vulnerabilityAlerts": {
+    "description": "Security fixes skip the weekly schedule and the PR limits' wait: they open as soon as an advisory lands",
     "addLabels": [
       "security"
+    ],
+    "schedule": [
+      "at any time"
     ]
   },
   "postUpdateOptions": [
@@ -49,12 +61,13 @@
       "automerge": true
     },
     {
-      "description": "Automerge digest and pin updates (e.g. SHA-pinned GitHub Actions and Docker image digests)",
+      "description": "Group digest and pin updates (SHA-pinned GitHub Actions, Docker image digests) into one weekly PR and automerge it once CI passes",
       "matchUpdateTypes": [
         "digest",
         "pinDigest",
         "pin"
       ],
+      "groupName": "all digest updates",
       "automerge": true
     },
     {
@@ -66,6 +79,16 @@
       "addLabels": [
         "major-update"
       ]
+    },
+    {
+      "description": "Group major GitHub Actions bumps into one PR per repo (release-drafter, labeler and golangci-lint-action majors were opening the same three PRs across every repo). Still never automerged and still labelled `major-update`",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": "GitHub Actions major updates"
     },
     {
       "description": "semgrep pins exact versions of mcp and opentelemetry-api, so a pip-compile file that only asks for semgrep can take a vulnerability fix for either one only by downgrading semgrep (1.185 to 1.79). Leave these two transitive pins alone: they move when a semgrep release moves them, through the normal pip-compile refresh. Remove a name once semgrep no longer pins it",
